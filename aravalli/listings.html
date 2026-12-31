@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verified land across Rajasthan | Aravalli Land &amp; Estates</title>
+  <meta name="description" content="Map and list of land across Rajasthan. Prototype with sample data.">
+  <meta name="theme-color" content="#1f2d2b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..700&family=Noto+Sans+Devanagari:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="map-page">
+<div class="proto-bar">PROTOTYPE · every listing, price and position below is sample data</div>
+<nav class="map-nav on-dark" aria-label="Main">
+  <div class="container d-flex flex-wrap align-items-center gap-2">
+    <a class="navbar-brand me-auto" href="index.html">Aravalli Land &amp; Estates</a>
+    <a class="nav-link" href="#results">Buy</a>
+    <a class="nav-link" href="#sell">Sell</a>
+    <a class="btn btn-gold btn-sm" href="#sell">List your land</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container py-3">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item">Map</li><li class="breadcrumb-item">Rajasthan</li><li class="breadcrumb-item active" id="crumb" aria-current="page">All regions</li>
+    </ol></nav>
+    <h1>Verified land across Rajasthan</h1>
+    <form id="filters" class="filters">
+        <div class="filter fRegion"><label class="form-label" for="fRegion">Region</label><select class="form-select" id="fRegion"><option value="">All regions</option><option value="sariska">Sariska, Ajabgarh &amp; Bhangarh</option><option value="alwar">Alwar &amp; Tijara</option><option value="highway">Neemrana, Behror, Kotputli &amp; Bhiwadi</option><option value="jaipur">Jaipur &amp; Ajmer</option><option value="bharatpur">Bharatpur &amp; Viratnagar</option></select></div>
+        <div class="filter fType"><label class="form-label" for="fType">Land type</label><select class="form-select" id="fType"><option value="">Any</option><option value="Residential">Residential</option><option value="Farm">Farm</option><option value="Commercial">Commercial</option><option value="Industrial">Industrial</option><option value="Retreat">Retreat</option></select></div>
+        <div class="filter fPrice"><label class="form-label" for="fPrice">Price</label><select class="form-select" id="fPrice"><option value="">Any</option><option value="0-100">Under ₹1 Cr</option><option value="100-300">₹1–3 Cr</option><option value="300-1000">₹3–10 Cr</option><option value="1000-999999">₹10 Cr and above</option></select></div>
+        <div class="filter fArea"><label class="form-label" for="fArea">Area (bigha)</label><select class="form-select" id="fArea"><option value="">Any</option><option value="0-5">Under 5</option><option value="5-10">5 to 10</option><option value="10-9999">10 and above</option></select></div>
+        <div class="filter fStatus"><label class="form-label" for="fStatus">Status</label><select class="form-select" id="fStatus"><option value="">Any</option><option value="Available">Available</option><option value="Under negotiation">Under negotiation</option><option value="Booked">Booked</option></select></div>
+        <div class="filter fBy"><label class="form-label" for="fBy">Listed by</label><select class="form-select" id="fBy"><option value="">Any</option><option value="Owner">Owner</option><option value="Adviser">Adviser</option></select></div>
+        <div class="filter fSort"><label class="form-label" for="fSort">Sort</label><select class="form-select" id="fSort"><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="area">Largest area</option></select></div>
+    </form>
+
+    <div class="row g-4 mt-1">
+      <div class="col-xl-7">
+        <figure class="map-box">
+          <svg id="map" viewBox="0 0 733 462" role="group" aria-label="Schematic map of Rajasthan regions and plots"></svg>
+          <figcaption>Schematic map, not to scale. Pins show the approximate area only. Exact location is shared after ID check and NDA.</figcaption>
+        </figure>
+      </div>
+      <div class="col-xl-5" id="results">
+        <p class="muted small mb-2" id="count" role="status"></p>
+        <div id="list" class="d-grid gap-3"></div>
+        <noscript><p>Please turn on JavaScript to see the listings.</p></noscript>
+      </div>
+    </div>
+  </div>
+
+  <section class="bg-sage py-4" id="sell" aria-labelledby="sellTitle">
+    <div class="container">
+      <h2 id="sellTitle">Own land and want to sell?</h2>
+      <p class="narrow-text">Share the basics. We reply about documents and a written mandate. Nothing is advertised without your written permission.</p>
+      <form class="enquiry-form sell-form needs-validation" data-subject="I want to sell land" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="sName">Your name</label>
+            <input class="form-control" id="sName" name="Name" autocomplete="name" required><div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="sContact">Phone or email</label>
+            <input class="form-control" id="sContact" name="Contact" required data-contact><div class="invalid-feedback">Enter a valid phone number or email.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="sLand">Location, size in bigha and land type</label>
+            <textarea class="form-control" id="sLand" name="Land details" rows="3" required></textarea><div class="invalid-feedback">Please describe your land.</div>
+          </div>
+        <button class="btn btn-gold w-100" type="submit">Send details</button>
+        <p class="form-status fine mt-2 mb-0" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="container"><p class="mb-0">Prototype with sample data. Bigha size varies by area, so we confirm the official area from records. Land use, construction permission and eligibility depend on each plot and current law. Confirm with a qualified lawyer. In the Sariska, Ajabgarh and Bhangarh belt we do not list mining or factory land.</p></div>
+</footer>
+
+<div class="modal fade" id="detail" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title" id="detailTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-footer"><a class="btn btn-gold" id="detailAsk" href="#sell">Enquire on WhatsApp</a></div>
+    </div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="js/main.js"></script>
+  <script src="js/listings.js"></script>
+</body>
+</html>
